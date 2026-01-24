@@ -3,7 +3,7 @@ import logging
 from slack_bolt.adapter.starlette.async_handler import AsyncSlackRequestHandler
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
 from app.config import config
@@ -33,11 +33,27 @@ async def health(req: Request):
     )
 
 
+async def get_file(request: Request):
+    from app.utils.s3 import download_file
+
+    object_name = request.path_params.get("object_name")
+    print(f"object_name: {object_name}")
+    if not object_name:
+        return JSONResponse({"error": "Object name is required"}, status_code=400)
+    file_data = download_file(object_name)
+
+    if file_data is None:
+        return JSONResponse({"error": "File not found"}, status_code=404)
+
+    return Response(content=file_data)
+
+
 app = Starlette(
     debug=True if config.environment != "production" else False,
     routes=[
         Route(path="/slack/events", endpoint=endpoint, methods=["POST"]),
         Route(path="/health", endpoint=health, methods=["GET"]),
+        Route(path="/cdn/{object_name}", endpoint=get_file, methods=["GET"]),
     ],
     lifespan=env.enter,
 )

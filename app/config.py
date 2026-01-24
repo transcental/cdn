@@ -11,13 +11,23 @@ class SlackConfig(BaseSettings):
     heartbeat_channel: str | None = None
 
 
+class S3Config(BaseSettings):
+    access_key: str
+    secret_key: str
+    bucket_name: str
+    base_url: str
+    region: str
+
+
 class Config(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env", env_nested_delimiter="__", extra="ignore"
     )
     slack: SlackConfig
+    s3: S3Config
     database_url: PostgresDsn
     environment: str = "development"
+    base_url: str
     timezone: str = "Europe/London"
     port: int = 3000
 
