@@ -1,48 +1,27 @@
 {
     "display_information": {
-        "name": "Template"
+        "name": "Transcental CDN"
     },
     "features": {
         "bot_user": {
-            "display_name": "Template",
+            "display_name": "Transcental CDN",
             "always_online": false
-        },
-        "shortcuts": [
-            {
-                "name": "Hello World!",
-                "type": "global",
-                "callback_id": "hello_world",
-                "description": "Hi there"
-            }
-        ],
-        "slash_commands": [
-            {
-                "command": "/hello",
-                "description": "world!",
-                "should_escape": true
-            },
-            {
-                "command": "/dev-hello",
-                "description": "dev world",
-                "should_escape": true
-            }
-        ]
+        }
     },
     "oauth_config": {
         "scopes": {
             "bot": [
-                "commands",
+                "files:read",
+                "reactions:write",
                 "chat:write",
-                "channels:history",
-                "groups:history"
+                "channels:history"
             ]
         }
     },
     "settings": {
         "event_subscriptions": {
             "bot_events": [
-                "message.channels",
-                "message.groups"
+                "message.channels"
             ]
         },
         "interactivity": {
