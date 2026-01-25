@@ -4,6 +4,7 @@ from slack_bolt.adapter.starlette.async_handler import AsyncSlackRequestHandler
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse
+from starlette.responses import RedirectResponse
 from starlette.responses import Response
 from starlette.routing import Route
 
@@ -49,9 +50,14 @@ async def get_file(request: Request):
     return Response(content=file_data)
 
 
+async def root(req: Request):
+    return RedirectResponse(url="https://github.com/transcental/cdn")
+
+
 app = Starlette(
     debug=True if config.environment != "production" else False,
     routes=[
+        Route(path="/", endpoint=root, methods=["GET"]),
         Route(path="/slack/events", endpoint=endpoint, methods=["POST"]),
         Route(path="/health", endpoint=health, methods=["GET"]),
         Route(path="/cdn/{object_name}", endpoint=get_file, methods=["GET"]),
