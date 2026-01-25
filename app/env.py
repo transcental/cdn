@@ -3,6 +3,7 @@ import logging
 from time import time
 
 from aiohttp import ClientSession
+from boto3 import client
 from botocore.config import Config
 from slack_bolt.async_app import AsyncApp
 from slack_sdk.web.async_client import AsyncWebClient
@@ -16,7 +17,6 @@ from app.shortcuts import register_shortcuts
 from app.tasks import register_tasks
 from app.utils.logging import send_heartbeat
 from app.views import register_views
-from boto3 import client
 
 logger = logging.getLogger(__name__)
 
@@ -35,11 +35,8 @@ class Environment:
         endpoint_url=config.s3.base_url,
         config=Config(
             signature_version="s3v4",
-            s3={
-                "payload_signing_enabled": False,
-                "addressing_style": "virtual"
-            }
-        )
+            s3={"payload_signing_enabled": False, "addressing_style": "virtual"},
+        ),
     )
 
     @contextlib.asynccontextmanager

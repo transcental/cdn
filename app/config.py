@@ -1,4 +1,3 @@
-from pydantic import PostgresDsn
 from pydantic_settings import BaseSettings
 from pydantic_settings import SettingsConfigDict
 
@@ -9,7 +8,7 @@ class SlackEmojiConfig(BaseSettings):
     success: str = "rac_thumbs"
     lookup_error: str = "rac_pf"
     error: str = "rac_sobbing"
-    
+
 
 class SlackConfig(BaseSettings):
     bot_token: str
@@ -35,7 +34,6 @@ class Config(BaseSettings):
     )
     slack: SlackConfig
     s3: S3Config
-    database_url: PostgresDsn
     environment: str = "development"
     base_url: str
     timezone: str = "Europe/London"
