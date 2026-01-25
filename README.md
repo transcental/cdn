@@ -1,14 +1,16 @@
-# Slack Template
+# TCDN - Transcental Content Delivery Network
 
-This is a Slack template for creating a great Slack app using Python and Starlette.
+A lightweight simple CDN to serve static assets. Easy to selfhost, just create a Slack app using the provided manifest and use the Dockerfile to deploy on your service of choice and set the necessary environment variables looking at `.env.sample`.
 
-## Prerequisites
+## Development
+
+### Prerequisites
 
 - Python (3.13 or later)
 - uv
 - A Slack workspace where you have permissions to install apps
 
-## Setting up the Slack App
+### Setting up the Slack App
 
 1. Go to [https://api.slack.com/apps](https://api.slack.com/apps) and click "Create New App".
 2. Choose "From an app manifest" and select your workspace.
@@ -17,16 +19,16 @@ This is a Slack template for creating a great Slack app using Python and Starlet
 5. In the "Basic Information" section, note down the `App Id`, `Client Id`, `Client Secret`, `Signing Secret` .
 6. Go to "OAuth & Permissions" and install the app to your workspace. Note down the "Bot User OAuth Token".
 
-## Setting up the Project
+### Setting up the Project
 
 1. Clone the repository:
 
    ```
-   git clone https://github.com/your-repo/slack-template.git
-   cd slack-template
+   git clone https://github.com/transcental/cdn.git
+   cd cdn
    ```
    
-2. Rename the `app` folder to your app. You should also update this in `pyproject.toml`, `app/piccolo_app.py` and do a find and replace for `app.` to `foldername.`. 
+2. Rename the `app` folder to your app. You should also update this in `pyproject.toml` and do a find and replace for `app.` to `foldername.`. 
 
 3. Install dependencies:
 
@@ -47,7 +49,7 @@ This is a Slack template for creating a great Slack app using Python and Starlet
 5. Edit the `.env` file and fill in the values.
 
 
-## Running the Application
+### Running the Application
 
 1. Start your tunneling tool and expose the local server. (Not needed in socket mode with `SLACK_APP_TOKEN` set)
 
