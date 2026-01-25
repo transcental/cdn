@@ -15,14 +15,18 @@ async def message_handler(client: AsyncWebClient, say: AsyncSay, body: dict, ack
         return
     
     user = event["user"]
+    channel = event["channel"]
+    thread_ts = event["ts"]
+    
+    if user not in config.slack.whitelisted_users:
+        return await client.chat_postMessage(text=f"hey, you can't do that! talk to <@{config.slack.maintainer_id}> if you think it's a mistake", channel=channel, thread_ts=thread_ts)
+        
     files = [f for f in event.get("files", []) if f.get("mode") == "hosted"]
     file_maps = [{
         "url_private": f["url_private"],
         "name": f["name"]
     } for f in files]
     
-    channel = event["channel"]
-    thread_ts = event["ts"]
     
     headers = {
         "Authorization": f"Bearer {config.slack.bot_token}",
@@ -38,7 +42,7 @@ async def message_handler(client: AsyncWebClient, say: AsyncSay, body: dict, ack
         
         async with env.http.get(url, headers=headers) as resp:
             file_blob = await resp.read()
-            object_name = f.get("name") or f"upload_{int(time())}"
+            object_name = f"{int(time())}-{f.get("name", "file")}"
             
             res = upload_file(file_blob, object_name)
             url = f"{config.base_url}/cdn/{object_name}"

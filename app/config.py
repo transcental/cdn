@@ -9,6 +9,7 @@ class SlackConfig(BaseSettings):
     maintainer_id: str
     app_token: str | None = None
     heartbeat_channel: str | None = None
+    whitelisted_users: list[str] = ["U054VC2KM9P"]
 
 
 class S3Config(BaseSettings):
